@@ -10,23 +10,37 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
+	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(ptr) {
+		return ptr;
+	}
 	return NULL;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
+	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(ptr) {
+		memset(ptr, 0, nmemb * size);
+		return ptr;
+	}
 	return NULL;
 }
 
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
+	if (!ptr) return;
+	struct mem_list *block = mem_list_find(ptr);
+	munmap(block->start, block->len);
+	mem_list_del(block->start);
 }
 
 void *realloc(void *ptr, size_t size)
 {
 	/* TODO: Implement realloc(). */
+
 	return NULL;
 }
 

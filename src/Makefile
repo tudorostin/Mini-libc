@@ -13,11 +13,12 @@ SRCS = syscall.c \
        stat/fstatat.c stat/fstat.c stat/stat.c \
        io/open.c io/close.c io/read_write.c \
        io/lseek.c io/truncate.c io/ftruncate.c \
+       process/sleep.c \
+       process/nanosleep.c \
        errno.c \
-       crt/__libc_start_main.c
-
+       crt/__libc_start_main.c \
+       io/puts.c \
 # TODO: Add sleep.c and puts.c dependency.
-
 OBJS = $(patsubst %.c,%.o,$(SRCS))
 
 all: libc.a
