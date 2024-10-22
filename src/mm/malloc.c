@@ -22,7 +22,7 @@ void *calloc(size_t nmemb, size_t size)
 	/* TODO: Implement calloc(). */
 	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	if(ptr) {
-		memset(ptr, 0, nmemb * size);
+		memset(ptr, 0, nmemb * size);// calloc initializeaza campurile cu 0
 		return ptr;
 	}
 	return NULL;

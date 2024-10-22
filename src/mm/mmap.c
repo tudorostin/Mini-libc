@@ -4,6 +4,9 @@
 #include <errno.h>
 #include <internal/syscall.h>
 
+//pentru map uri, aplic acelasi principiu ca la rezolvarea
+// functiilor din io si stat
+
 void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 {
 	/* TODO: Implement mmap(). */
