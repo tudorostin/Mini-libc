@@ -131,7 +131,7 @@ char *strchr(const char *str, int c)
 	//iterez prin str pana l gasesc pe c, apoi returnez de la pozitia unde l am gasit pe c
 	while(*str) {
 		if(*str == c) {
-			return str;
+			return (char *)str;
 		}
 		str++;
 	}
@@ -144,7 +144,7 @@ char *strrchr(const char *str, int c)
 	char *aux = NULL; //va fi pointeru la care voi gasi ultima pozitie a lui c
 	while (*str) {
 		if(*str == (char)c) { //cand gasesc de fiecare data un c, actualizez aux
-			aux = str;
+			aux = (char *)str;
 		}
 		str++;
 	}
@@ -156,14 +156,14 @@ char *strstr(const char *haystack, const char *needle)
 	/* TODO: Implement strstr(). */
 	while (*haystack) {
 		if(*haystack == *needle) { //cand gasesc in haystack primul caracter din needle
-			char *haystack_ptr = haystack;//imi copiez haystack ul intr-un pointer
-			char *needle_ptr = needle;//la fel si needle
+			char *haystack_ptr = (char *)haystack;//imi copiez haystack ul intr-un pointer
+			char *needle_ptr = (char *)needle;//la fel si needle
 				while (*haystack_ptr == *needle_ptr) {//iterez prin ele cat timp au aceleasi caractere
 					haystack_ptr++;
 					needle_ptr++;
 				}
 				if(*needle_ptr == '\0')//daca am gasit tot needle ul in haystack, returnez adresa de unde l am gasit
-				return haystack;
+				return (char *)haystack;
 		}
 		haystack++;
 	}
@@ -176,14 +176,14 @@ char *strrstr(const char *haystack, const char *needle)
 	char *aux = NULL;//pointerul prin care voi returna adresa ultimei aparitii a lui needle
 	while (*haystack) {
 		if(*haystack == *needle) {//cand gasesc in haystack primul caracter din needle
-			char *haystack_ptr = haystack;//imi copiez haystack ul intr-un pointer
-			char *needle_ptr = needle;//la fel si needle
+			char *haystack_ptr = (char *)haystack;//imi copiez haystack ul intr-un pointer
+			char *needle_ptr = (char *)needle;//la fel si needle
 				while (*haystack_ptr == *needle_ptr) { //iterez prin ele cat timp au aceleasi caractere
 					haystack_ptr++;
 					needle_ptr++;
 				}
 				if(*needle_ptr == '\0')
-				aux = haystack;//daca am gasit tot needle ul in haystack, actualizez aux
+				aux = (char *)haystack;//daca am gasit tot needle ul in haystack, actualizez aux
 		}
 		haystack++;
 	}
@@ -210,7 +210,7 @@ void *memmove(void *destination, const void *source, size_t num)
 	/* TODO: Implement memmove(). */
 	//castez destinatia si sursa la char
 	char *destination_ptr = (char *)destination;
-    char *source_ptr = (const char *)source;
+    char *source_ptr = (char *)source;
 
     if (destination_ptr == source_ptr || num == 0) {
         return destination; // Nu facem nimic dacă dest și source sunt aceleași sau num este 0

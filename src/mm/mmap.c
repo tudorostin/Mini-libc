@@ -4,9 +4,11 @@
 #include <errno.h>
 #include <internal/syscall.h>
 
-//pentru map uri, aplic acelasi principiu ca la rezolvarea
-// functiilor din io si stat
-
+// apelez syscall ul corespunzator,
+//cu toate argumentele corespunzatoare
+//, iar daca este non-negativ
+//inseamna ca s-a realizat cu succes,
+//altfel modific errno si returnez MAP_FAILED
 void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 {
 	/* TODO: Implement mmap(). */

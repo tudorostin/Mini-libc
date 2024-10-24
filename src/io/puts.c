@@ -5,7 +5,7 @@
 #include <errno.h>
 
 int puts(char *str) {
-   int cnt = write(1, str, strlen(str));
-   cnt = write(1, "\n", 1);//puts citeste sirul de caractere si dupa pune \n
-   return cnt;
+int cnt = write(1, str, strlen(str));
+cnt = write(1, "\n", 1);//puts citeste sirul de caractere si dupa pune \n
+return cnt;
 }

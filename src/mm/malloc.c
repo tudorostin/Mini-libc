@@ -10,42 +10,56 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
-	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	if(ptr) {
-		return ptr;
+	void *aux = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(!aux) {
+		return NULL;
 	}
-	return NULL;
+	return aux;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	if(ptr) {
-		memset(ptr, 0, nmemb * size);// calloc initializeaza campurile cu 0
-		return ptr;
+	void *aux = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(!aux) {
+		return NULL;
 	}
-	return NULL;
+		memset(aux, 0, nmemb * size);// calloc initializeaza campurile cu 0
+		return aux;
 }
 
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
 	if (!ptr) return;
-	struct mem_list *block = mem_list_find(ptr);
-	munmap(block->start, block->len);
-	mem_list_del(block->start);
+	munmap(mem_list_find(ptr)->start, mem_list_find(ptr)->len);
+	mem_list_del(mem_list_find(ptr)->start);
 }
 
 void *realloc(void *ptr, size_t size)
 {
 	/* TODO: Implement realloc(). */
-
-	return NULL;
+	void *aux = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(!aux) {
+		return NULL;
+	}
+	mem_list_del(ptr);
+	mem_list_add(aux, size);
+	memcpy(aux, ptr, mem_list_find(aux)->len);
+	munmap(aux, mem_list_find(aux)->len);
+	return aux;
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	return NULL;
+	void *aux = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(!aux) {
+		return NULL;
+	}
+	mem_list_del(ptr);
+	mem_list_add(aux, nmemb * size);
+	memcpy(aux, ptr, mem_list_find(aux)->len);
+	munmap(aux, mem_list_find(aux)->len);
+	return aux;
 }

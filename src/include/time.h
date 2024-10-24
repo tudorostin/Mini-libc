@@ -1,5 +1,4 @@
-#ifndef MYTIME_H
-#define MYTIME_H
+#ifndef TIME_H
 
 struct timespec {
     long sec;

@@ -5,9 +5,11 @@
 #include <stdarg.h>
 #include <errno.h>
 
-//pentru toate din io, mai putin puts,
-//voi apela syscall ul corespunzator, cu arg coresp si apoi
-// verific daca operatia respectiva a avut succes
+// apelez syscall ul corespunzator,
+//cu toate argumentele corespunzatoare
+//, iar daca este non-negativ
+//inseamna ca s-a realizat cu succes,
+//altfel modific errno si returnez negativ
 int close(int fd)
 {
 	/* TODO: Implement close(). */
