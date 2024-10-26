@@ -4,11 +4,7 @@
 #include <internal/syscall.h>
 #include <errno.h>
 
-// apelez syscall ul corespunzator,
-//cu toate argumentele corespunzatoare
-//, iar daca este non-negativ
-//inseamna ca s-a realizat cu succes,
-//altfel modific errno si returnez negativ
+
 int fstat(int fd, struct stat *st)
 {
 	/* TODO: Implement fstat(). */

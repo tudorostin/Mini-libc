@@ -5,9 +5,7 @@
 char *strcpy(char *destination, const char *source)
 {
 	/* TODO: Implement strcpy(). */
-	char *aux = destination;  // imi copiez adresa lui destination int-un alt pointer
-
-    //realizez copierea din source in destination pana termin sursa
+	char *aux = destination;
     while (*source)
     {
         *destination = *source;
@@ -15,24 +13,23 @@ char *strcpy(char *destination, const char *source)
         source++;
     }
 
-	*destination = '\0'; //ultimul caracter din destinatie va fi null
+	*destination = '\0';
 
-    return aux;// returnez adresa destinatiei
+    return aux;
 }
 
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
-	char *aux = destination; //pointer prin care voi returna adresa destinatiei
+	char *aux = destination;
 
-	// copiez in destinatie len caractere din sursa
 	while(*source && len > 0) {
 		*destination = *source;
 		destination++;
 		source++;
 		len--;
 	}
-	// in caz ca sursa are mai putin de len caractere, pun null pana termin len ul
+
 	while(len > 0) {
 		*destination = '\0';
 		destination++;
@@ -46,17 +43,15 @@ char *strcat(char *destination, const char *source)
 {
 	/* TODO: Implement strcat(). */
 	char *aux = destination;
-	//ma deplasez pana la finalul destinatiei
+
 	while (*destination) {
 		destination++;
 	}
-	//de la finalul destinatiei pun toate caracterele din sursa
 	while(*source) {
 		*destination = *source;
 		destination++;
 		source++;
 	}
-	//ultimul caracter din destinatie trebuie setat ca null
 	*destination = '\0';
 
 	return aux;
@@ -67,18 +62,17 @@ char *strncat(char *destination, const char *source, size_t len)
 	/* TODO: Implement strncat(). */
 	char *aux = destination;
 
-	//ma deplasez la finalul destinatiei
+
 	while (*destination) {
 		destination++;
 	}
-	//concatenez din sursa la destinatie pana ori termin sursa, ori len ul
+
 	while ( len > 0 && *source ) {
 		*destination = *source;
 		destination++;
 		source++;
 		len--;
 	}
-	//in cazul in care nu termin len ul, adaug caracterele null pana il termin
 	while ( len > 0 ) {
 		*destination = '\0';
 		destination++;
@@ -91,27 +85,22 @@ char *strncat(char *destination, const char *source, size_t len)
 int strcmp(const char *str1, const char *str2)
 {
 	/* TODO: Implement strcmp(). */
-	//cat timp sunt egale caracterele si niciun sir nu s-a terminat, iterez prin ambele
 	while ( *str1 == *str2 && *str1 && *str2 ) {
 		str1++;
 		str2++;
 	}
-	//in final, returnez diferenta dintre primele caractere gasite diferite sau 0 daca sunt la fel
 	return (int)(*str1 - *str2);
 }
 
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	//cat timp sunt egale caracterele sau nu ajung la limita vreunui sir sau nu am terminat len ul, iterez prin siruri
 	while ( *str1 == *str2 && *str1 && *str2 && len > 0 ) {
 		str1++;
 		str2++;
 		len--;
 	}
-	//returnez 0 daca dupa len caractere nu am gasit nicio neconcordanta
 	if(!len) return 0;
-	//altfel, returnez diferenta dintre caracterele gasite diferit
 	return (int)(*str1 - *str2);
 }
 
@@ -128,7 +117,7 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
-	//iterez prin str pana l gasesc pe c, apoi returnez de la pozitia unde l am gasit pe c
+
 	while(*str) {
 		if(*str == c) {
 			return (char *)str;
@@ -141,9 +130,9 @@ char *strchr(const char *str, int c)
 char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
-	char *aux = NULL; //va fi pointeru la care voi gasi ultima pozitie a lui c
+	char *aux = NULL;
 	while (*str) {
-		if(*str == (char)c) { //cand gasesc de fiecare data un c, actualizez aux
+		if(*str == (char)c) {
 			aux = (char *)str;
 		}
 		str++;
@@ -155,14 +144,14 @@ char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
 	while (*haystack) {
-		if(*haystack == *needle) { //cand gasesc in haystack primul caracter din needle
-			char *haystack_ptr = (char *)haystack;//imi copiez haystack ul intr-un pointer
-			char *needle_ptr = (char *)needle;//la fel si needle
-				while (*haystack_ptr == *needle_ptr) {//iterez prin ele cat timp au aceleasi caractere
+		if(*haystack == *needle) {
+			char *haystack_ptr = (char *)haystack;
+			char *needle_ptr = (char *)needle;
+				while (*haystack_ptr == *needle_ptr) {
 					haystack_ptr++;
 					needle_ptr++;
 				}
-				if(*needle_ptr == '\0')//daca am gasit tot needle ul in haystack, returnez adresa de unde l am gasit
+				if(*needle_ptr == '\0')
 				return (char *)haystack;
 		}
 		haystack++;
@@ -173,17 +162,17 @@ char *strstr(const char *haystack, const char *needle)
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	char *aux = NULL;//pointerul prin care voi returna adresa ultimei aparitii a lui needle
+	char *aux = NULL;
 	while (*haystack) {
-		if(*haystack == *needle) {//cand gasesc in haystack primul caracter din needle
-			char *haystack_ptr = (char *)haystack;//imi copiez haystack ul intr-un pointer
-			char *needle_ptr = (char *)needle;//la fel si needle
-				while (*haystack_ptr == *needle_ptr) { //iterez prin ele cat timp au aceleasi caractere
+		if(*haystack == *needle) {
+			char *haystack_ptr = (char *)haystack;
+			char *needle_ptr = (char *)needle;
+				while (*haystack_ptr == *needle_ptr) {
 					haystack_ptr++;
 					needle_ptr++;
 				}
 				if(*needle_ptr == '\0')
-				aux = (char *)haystack;//daca am gasit tot needle ul in haystack, actualizez aux
+				aux = (char *)haystack;
 		}
 		haystack++;
 	}
@@ -193,10 +182,10 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
-	//castez destinatia si sursa la char
+
 	char *destination_ptr = (char *) destination;
 	char *source_ptr = (char *) source;
-	while ( num-- ) { //copiez din sursa in destinatie
+	while ( num-- ) {
 		*destination_ptr = *source_ptr;
 		destination_ptr++;
 		source_ptr++;
@@ -208,25 +197,23 @@ void *memcpy(void *destination, const void *source, size_t num)
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
-	//castez destinatia si sursa la char
+
 	char *destination_ptr = (char *)destination;
     char *source_ptr = (char *)source;
 
     if (destination_ptr == source_ptr || num == 0) {
-        return destination; // Nu facem nimic dacă dest și source sunt aceleași sau num este 0
+        return destination;
     }
 
-    // vad daca destinatia si sursa se suprapun
+
     if (destination_ptr < source_ptr || destination_ptr >= source_ptr + num) {
-        //daca este destinatia inainte de sursa
         while (num--) {
             *destination_ptr = *source_ptr;
 			destination_ptr++;
 			source_ptr++;
         }
     } else {
-        // daca sursa este inainte de destinatie, copiez de la final la inceput
-        destination_ptr += num; // merg la sfarsitul destinatiei
+        destination_ptr += num;
         source_ptr += num;
         while (num--) {
 			destination_ptr--;
@@ -241,26 +228,26 @@ void *memmove(void *destination, const void *source, size_t num)
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	// castez ptr1 si ptr2 la char
+
     char *ptr1_ptr = (char *)ptr1;
     char *ptr2_ptr = (char *)ptr2;
 
-    //iterez cat timp sunt identici sau num nu e 0
+
 	while ( *ptr1_ptr == *ptr2_ptr && num > 0 ) {
 		ptr1_ptr++;
 		ptr2_ptr++;
 		num--;
 	}
-	if(num == 0) {return 0;}// inseamna ca bitii sunt identici
-	return (int)(*ptr1_ptr - *ptr2_ptr);//altfel, returnez diferenta de biti
+	if(num == 0) {return 0;}
+	return (int)(*ptr1_ptr - *ptr2_ptr);
 }
 
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
-	//castez sursa la char
+
 	char *source_ptr = (char *)source;
-	//pun value in source de num ori
+
 	while( num-- ) {
 		*source_ptr = (char)value;
 		source_ptr++;

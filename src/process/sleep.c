@@ -7,7 +7,7 @@
 unsigned int sleep(unsigned int seconds) {
     struct timespec requested;
         requested.sec = seconds;
-    int ret = nanosleep(&requested, NULL);//int nanosleep(const struct timespec *rqtp, struct timespec *rmtp);
+    int ret = nanosleep(&requested, NULL);
         if ( ret >= 0 ) {
             return (unsigned int)requested.sec;
         }

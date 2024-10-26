@@ -24,7 +24,7 @@ void *calloc(size_t nmemb, size_t size)
 	if(!aux) {
 		return NULL;
 	}
-		memset(aux, 0, nmemb * size);// calloc initializeaza campurile cu 0
+		memset(aux, 0, nmemb * size);
 		return aux;
 }
 
@@ -32,7 +32,7 @@ void free(void *ptr)
 {
 	/* TODO: Implement free(). */
 	if (!ptr) return;
-	munmap(mem_list_find(ptr)->start, mem_list_find(ptr)->len);//munmap elibereaza memoria
+	munmap(mem_list_find(ptr)->start, mem_list_find(ptr)->len);
 	mem_list_del(mem_list_find(ptr)->start);
 }
 
@@ -46,10 +46,10 @@ void *realloc(void *ptr, size_t size)
 	if(!aux) {
 		return MAP_FAILED;
 	}
-	mem_list_add(aux, size);//adaug aux cu size bytes
-	memcpy(aux, ptr, size);//copiez in aux
-	munmap(ptr, size);//eliberez blocul vechi
-	mem_list_del(ptr);//elimin blocul vechi
+	mem_list_add(aux, size);
+	memcpy(aux, ptr, size);
+	munmap(ptr, size);
+	mem_list_del(ptr);
 	return aux;
 }
 
@@ -63,9 +63,9 @@ void *reallocarray(void *ptr, size_t nmemb, size_t size)
 	if(!aux) {
 		return MAP_FAILED;
 	}
-	mem_list_add(aux, nmemb * size);//adaug aux in memorie cu nmemb * size bytes
-	memcpy(aux, ptr, nmemb * size);//copiez in aux nmemb * size bytes
-	munmap(ptr, nmemb * size);//eliberez memoria blocului vechi
-	mem_list_del(ptr);//elimin blocul vechi
+	mem_list_add(aux, nmemb * size);
+	memcpy(aux, ptr, nmemb * size);
+	munmap(ptr, nmemb * size);
+	mem_list_del(ptr);
 	return aux;
 }
